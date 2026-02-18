@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>FocusFlow - Pomodoro App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <h1>FOCUSFLOW</h1>
+
+  <input type="text" id="taskInput" placeholder="What are you working on?">
+
+  <div class="timer-container">
+    <svg width="220" height="220">
+      <circle cx="110" cy="110" r="100" stroke="#222" stroke-width="10" fill="none"/>
+      <circle id="progressRing"
+              cx="110"
+              cy="110"
+              r="100"
+              stroke="#00f5ff"
+              stroke-width="10"
+              fill="none"
+              stroke-dasharray="628"
+              stroke-dashoffset="0"
+              transform="rotate(-90 110 110)" />
+    </svg>
+    <div class="time" id="timeDisplay">25:00</div>
+  </div>
+
+  <div class="controls">
+    <button onclick="setMode(25)">Pomodoro</button>
+    <button onclick="setMode(5)">Short Break</button>
+    <button onclick="setMode(15)">Long Break</button>
+  </div>
+
+  <div class="buttons">
+    <button onclick="startTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+
+  <div class="stats">
+    Sessions Completed: <span id="sessionCount">0</span>
+  </div>
+
+</div>
+
+<audio id="alarmSound">
+  <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
